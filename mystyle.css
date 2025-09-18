@@ -275,6 +275,7 @@ summary {
 
 .banner{
   overflow-x: auto;
+  overflow-y: hidden;
   padding-bottom: 0px;
   margin-bottom: 30px;
   height: clamp(200px,28vw,400px);
