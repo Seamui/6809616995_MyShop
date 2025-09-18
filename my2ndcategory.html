@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="mystyle.css">
+    <title>My 2nd Category</title>
+</head>
+
+<body class="page2">
+    <div class="header">
+        <div id="headleft">
+            <a href="index.html"><i class="fa-solid fa-shop"></i>Lily Shop</a>
+        </div>
+        <div id="headright">
+            <a href="index.html#video"><i class="fa-solid fa-circle-info"></i> ข้อมูล</a>
+            <a href="index.html#shophead"><i class="fa-solid fa-basket-shopping"></i> สินค้า</a>
+            <a href="index.html#footer"><i class="fa-solid fa-phone"></i> ติดต่อ</a>
+        </div>
+    </div>
+    <div class="banner">
+        <img id="test" src="resources/banner.jpg" alt="banner">
+    </div>
+    <!-- script ไม่ได้ทำเองครับแค่อยากใส่เป็น Gimmick-->
+   <script>
+const box = document.querySelector('.banner');
+
+let current = box.scrollLeft;   
+let target  = current;          
+let rafId   = null;
+const ease  = 0.05;             
+const scale = 0.8;              
+
+function animate() {
+  current += (target - current) * ease;
+  box.scrollLeft = current;
+
+  if (Math.abs(target - current) > 0.5) {
+    rafId = requestAnimationFrame(animate);
+  } else {
+    rafId = null;
+  }
+}
+
+box.addEventListener('wheel', (e) => {
+  const delta = (Math.abs(e.deltaY) > Math.abs(e.deltaX)) ? e.deltaY : e.deltaX;
+
+  if (delta !== 0) {
+    e.preventDefault();         
+    const max = box.scrollWidth - box.clientWidth;
+    const base = rafId ? target : box.scrollLeft;
+    target = Math.min(max, Math.max(0, base + delta * scale));
+
+    if (!rafId) animate();
+  }
+}, { passive: false });
+</script>
+<h2>ฟิกเกอร์</h2>
+    <div class="good1" id="">
+        <div><img src="resources/Chisato.webp" alt="chisato" id="item1" />
+        </div>
+        <hr>
+        <div class="text">
+
+            <p class="name1">(MD)Chisato Nishikigi</p>
+            <p id="price1">฿859 <span id="fprice1"><del>฿999</del></span></p>
+            <hr>
+            <div class="detail">
+                <p>ข้อมูลสินค้า : ฟิกเกอร์ นิชิคิกิ จิซาโตะ จากนิยายเรื่อง ไลโคริส รีคอยล์ ของนำเข้าลิขสิทธิ์แท้ วัสดุคุณภาพ จากประเทศญี่ปุ่น</p>          
+            </div>
+        </div>
+    </div>
+    <div class="good1">
+        <div><img src="resources/gen.webp" alt="gen" />
+        </div>
+        <hr>
+        <div class="text">
+            <p id="name1">(MD)Nendoroid Gen Asagiri</p>
+            <p id="price1">฿599 <span id="fprice1"><del>฿699</del></span></p>
+            <hr>
+            <div class="detail">
+                <p>ข้อมูลสินค้า : ฟิกเกอร์ อาซากิริ เก็น สไตล์จิบิ จากนิยายเรื่อง ด็อกเตอร์ สโตน ของนำเข้าลิขสิทธิ์แท้ วัสดุคุณภาพ จากประเทศญี่ปุ่น</p>  
+            </div>
+        </div>
+    </div>
+    <div class="good1">
+        <div><img src="resources/mob100.webp"
+                alt="arataka" />
+        </div>
+        <hr>
+        <div class="text">
+            <p id="name1">(MD) Nendoroid Arataka Reigen</p>
+            <p id="price1">฿329 <span id="fprice1"><del>฿409</del></span></p>
+            <hr>
+            <div class="detail">
+                <p>ข้อมูลสินค้า : ฟิกเกอร์ เรเก็น อาราทากะ สไตล์จิบิ จากนิยายเรื่อง ม็อบไซโค 100 ของนำเข้าลิขสิทธิ์แท้ วัสดุคุณภาพ จากประเทศญี่ปุ่น</p>
+            </div>
+        </div>
+    </div>
+    <div class="box">
+        <div class="button"><a href="index.html">
+            <h3>กลับหน้าหลัก</h3>
+        </a></div>
+        <div class="button"><a href="my1stcategory.html">
+            <h3>ดูหนังสือการ์ตูน</h3>
+        </a></div>
+    </div>
+    <footer id="footer">
+        <p>ช่องทางติดต่อ<i class="fa-brands fa-line" style="color: #0ed82f;"></i> @lilyshop<br>
+            Phone: 096-307-8921</p>
+        <p>ที่มารูปภาพและข้อมูล <a href="http://www.naiin.com">www.naiin.com</a><br>
+            <a href="https://www.phoenixnext.com">www.phoenixnext.com</a>
+        </p>
+    </footer>
+</body>
+
+</html>
