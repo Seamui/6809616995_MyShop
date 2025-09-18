@@ -271,9 +271,33 @@ summary {
 }
 
 .banner{
-  
+  overflow-x: auto;
+  padding-bottom: 0px;
+  margin-bottom: 30px;
 }
 
+.banner img{
+  display:block;
+  position: relative;
+}
+
+.banner::-webkit-scrollbar {
+  height: 8px;             
+}
+
+.banner::-webkit-scrollbar-track {
+  background: #222;       
+  border-radius: 4px;
+}
+
+.banner::-webkit-scrollbar-thumb {
+  background: #888;         
+  border-radius: 4px;
+}
+
+.banner::-webkit-scrollbar-thumb:hover {
+  background: #555;         
+}
 .page2 {
   margin-left: 0px; 
 }
